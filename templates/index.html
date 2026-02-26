@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="layout">
+  <div class="left-panel card" id="leftPanel">
+    <form id="uploadForm" method="POST" enctype="multipart/form-data" class="upload-form">
+      <label for="fileInput" class="upload-area" id="uploadArea" tabindex="0">
+        <input id="fileInput" name="file" type="file" accept="image/*" hidden>
+        <div class="empty-state">
+          <div class="empty-illustration"></div>
+          <div class="empty-title">Drop a document or click to upload</div>
+          <div class="empty-hint">High-quality images produce better results</div>
+        </div>
+      </label>
+      <div class="upload-actions">
+        <button type="submit" class="btn-primary">Analyze</button>
+      </div>
+    </form>
+
+    <div class="preview-wrap" aria-hidden="{{ not image_url }}">
+      {% if image_url %}
+        <div class="preview-tools">
+          <label class="toggle">
+            <input type="checkbox" id="toggleBoxes">
+            <span>Highlight text regions</span>
+          </label>
+          <div class="zoom-hint">Hover to zoom</div>
+        </div>
+        <div class="preview-image" id="previewImageContainer">
+          <img id="previewImage" src="{{ image_url }}" alt="Uploaded document">
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <aside class="right-panel card">
+    <div class="doc-header">
+      <h2 class="doc-title">Extracted Document</h2>
+      <div class="doc-actions">
+        <button id="copyBtn" class="btn-ghost">Copy</button>
+        <button id="downloadTxtBtn" class="btn-ghost">TXT</button>
+        <button id="downloadPdfBtn" class="btn-ghost">PDF</button>
+        <button id="downloadJsonBtn" class="btn-ghost">JSON</button>
+      </div>
+    </div>
+
+    <div class="doc-body">
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      {% if extracted_text %}
+        <article class="doc-text" id="docText">{{ extracted_text|safe }}</article>
+      {% else %}
+        <div class="doc-empty">No text yet. Upload a document to begin.</div>
+      {% endif %}
+    </div>
+  </aside>
+</section>
+
+{% endblock %}
